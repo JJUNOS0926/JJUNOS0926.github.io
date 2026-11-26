@@ -368,6 +368,7 @@
       .pub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 7px; }
       .pub-action { font-size: 12px; }
       .pub-link-divider { color: var(--border); font-size: 11px; }
+      .pub-action-pending { color: var(--muted); }
       .pub-summary { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
       .equal-note { margin: 18px 0 0; color: var(--muted); font-size: 10.5px; }
 
@@ -747,6 +748,43 @@
               <p class="pub-summary">DreamX uses a pretrained video diffusion model to learn latent actions shared across human and robot videos, enabling video transfer and human-to-robot action transfer.</p>
             </div>
           </article>
+          <article class="pub-card">
+            <a class="pub-preview" href="https://worv-ai.github.io/cooke/" target="_blank" rel="noopener">
+              <img src="images/publications/cooke.jpg" alt="COOK-E overview: five collaborative kitchen tasks, dynamic subtask allocation, an adaptive human partner, and results showing no agent beats a human working alone" width="1400" height="703" loading="lazy" />
+            </a>
+            <div>
+              <div class="pub-title">
+                <a
+                  href="https://worv-ai.github.io/cooke/"
+                  target="_blank"
+                  rel="noopener"
+                  >COOK-E: Beyond Solo Tasks, Towards Human–Robot Collaboration in
+                  Long-Horizon Kitchen Tasks.</a
+                >
+              </div>
+<details class="pub-authors">
+                <summary>
+                  <span class="authors-short">Jin Hyeon Kim*, ..., <strong><a href="https://junsu-kim.com/" target="_blank" rel="noopener">Junsu Kim</a>*</strong>, ..., Yunsung Lee.</span>
+                  <span class="authors-toggle"><span class="authors-more">View all</span><span class="authors-less">View less</span></span>
+                </summary>
+                <div class="authors-full">
+                  Jin Hyeon Kim*, Seonghu Jeon*, Hyunkoo Lee*, Tongmin Kim*, <strong><a href="https://junsu-kim.com/" target="_blank" rel="noopener">Junsu Kim</a>*</strong>, MinSeo Kim*, Jiwon Kang*, Junhyeok Choi*,
+                  Suhwan Choi*, Jaeyoon Jung*, Woojin Cheong*, Jaeeun Lee*, Kyochul Jang, <a href="https://onground-korea.github.io/" target="_blank" rel="noopener">Jisang Han</a>, Hyeongmin Lee,
+                  <a href="https://yukezhu.me/" target="_blank" rel="noopener">Yuke Zhu</a>, <a href="https://faculty.cc.gatech.edu/~danfei/" target="_blank" rel="noopener">Danfei Xu</a>, <a href="https://jiajunwu.com/" target="_blank" rel="noopener">Jiajun Wu</a>, <a href="https://people.inf.ethz.ch/marc.pollefeys/" target="_blank" rel="noopener">Marc Pollefeys</a>,
+                  <a href="https://sunghwanhong.github.io/" target="_blank" rel="noopener">Sunghwan Hong</a>, Youngjae Yu, <a href="https://cvlab.kaist.ac.kr/members/faculty" target="_blank" rel="noopener">Seungryong Kim</a>, Yunsung Lee.
+                </div>
+              </details>
+              <div class="pub-meta">
+                <span class="venue secondary">Coming soon</span>
+              </div>
+              <div class="pub-actions">
+                <span class="pub-action pub-action-pending">Paper (coming soon)</span>
+                <span class="pub-link-divider" aria-hidden="true">/</span>
+                <a class="pub-action" href="https://worv-ai.github.io/cooke/" target="_blank" rel="noopener">Project Page</a>
+              </div>
+              <p class="pub-summary">COOK-E benchmarks human–robot collaboration across five long-horizon kitchen tasks in simulation and the real world; with frontier embodied agents, human–robot teams still underperform a human working alone.</p>
+            </div>
+          </article>
         </div>
 
         <p class="equal-note">* Equal contribution.</p>
@@ -764,14 +802,32 @@
               <div class="exp-title">Future Intelligence Lab, WoRV Division, Maum AI</div>
               <div class="exp-date">Aug 2026 – Present</div>
             </div>
-            <p class="exp-role">Research Intern</p>
+            <p class="exp-role">
+              Research Intern · Collaborators:
+              <a href="https://jiajunwu.com/" target="_blank" rel="noopener">Prof. Jiajun Wu</a> (Stanford),
+              <a href="https://people.inf.ethz.ch/marc.pollefeys/" target="_blank" rel="noopener">Prof. Marc Pollefeys</a> (ETH Zurich),
+              <a href="https://yukezhu.me/" target="_blank" rel="noopener">Prof. Yuke Zhu</a> (UT Austin),
+              <a href="https://faculty.cc.gatech.edu/~danfei/" target="_blank" rel="noopener">Prof. Danfei Xu</a> (Georgia Tech)
+            </p>
             <ul class="tight">
               <li>
-                Lead task design for a long-horizon human–robot collaboration
-                benchmark, developing simulated cooking scenarios, physical
-                success checks, and partial-information variants; built an early
-                state-engine prototype and found that symbolic task constraints
-                masked visual activity-recognition errors.
+                Led task design for <a href="https://worv-ai.github.io/cooke" target="_blank" rel="noopener">COOK-E</a>, a long-horizon human–robot
+                collaboration benchmark (5 kitchen tasks × 4 evaluation modes);
+                built the Table Cleanup task end to end, from physical success
+                checks to scoring.
+              </li>
+              <li>
+                Designed and built the state engine behind COOK-E’s adaptive
+                simulated human, which tracks task state, identifies executable
+                subtasks, and validates the VLM partner’s decisions, replacing
+                VLM-only state tracking that misjudged task progress.
+              </li>
+              <li>
+                Evaluated 4 frontier embodied agents in simulation (240 episodes)
+                and the real world (40 trials), plus real-world VLA pipelines
+                (MolmoAct2 and π<sub>0.5</sub>, each with GPT-6 Astra); in agent
+                trials, none beat the human-alone baseline, and human burden rose
+                in 35 of 40.
               </li>
             </ul>
           </article>
@@ -783,7 +839,7 @@
               <div class="exp-date">Jan 2026 – Present</div>
             </div>
             <p class="exp-role">
-              Research Intern · Advisor:
+              Research Intern (on-site Jan–May 2026, remote thereafter) · Advisor:
               <a
                 href="https://liuziwei7.github.io/"
                 target="_blank"
@@ -793,16 +849,14 @@
             </p>
             <ul class="tight">
               <li>
-                Co-led <a href="https://arxiv.org/abs/2609.39378" target="_blank" rel="noopener">EgoTools</a>, a dataset and benchmark for tool-centric
-                reasoning: collected ~100 hours of egocentric tool-use video and
-                designed a 1K-QA benchmark across four reasoning tracks, with
-                annotation and quality-control workflows.
+                Co-led <a href="https://arxiv.org/abs/2609.39378" target="_blank" rel="noopener">EgoTools</a> from the proposal stage: led collection of
+                ~100 hours of egocentric tool-use video and built a 1K-QA
+                benchmark across four evaluation tracks.
               </li>
               <li>
-                Ran input ablations validating the benchmark’s reliance on
-                visual and temporal evidence; contributed to the Qwen3-VL-8B
-                fine-tuning study (EgoTools-Bench 50.0% → 60.9%) and its
-                cross-benchmark generalization analysis.
+                Ran input ablations; in Qwen3-VL-8B fine-tuning (EgoTools-Bench
+                50.0% → 60.9%), helped trace cross-benchmark drops to QA-format
+                mismatch.
               </li>
             </ul>
           </article>
@@ -815,7 +869,7 @@
             <p class="exp-role">
               Research Intern · Advisor:
               <a
-                href="https://cvlab.kaist.ac.kr/"
+                href="https://cvlab.kaist.ac.kr/members/faculty"
                 target="_blank"
                 rel="noopener"
                 >Prof. Seungryong Kim</a
@@ -823,16 +877,14 @@
             </p>
             <ul class="tight">
               <li>
-                Jun 2026 – Oct 2026: For <a href="https://arxiv.org/abs/2611.05377" target="_blank" rel="noopener">DreamX</a>, ran the latent-action baseline
-                comparison on LARYBench under a shared protocol, and co-ran
-                human-to-robot action-transfer experiments on a bimanual robot,
-                recording human demonstrations and teleoperated reference
-                trajectories for evaluation.
+                For <a href="https://arxiv.org/abs/2611.05377" target="_blank" rel="noopener">DreamX</a>, ran the LARYBench baseline comparison and most
+                human-to-robot transfer experiments on a bimanual robot,
+                redesigning demonstrations to achieve pen–whiteboard contact.
               </li>
               <li>
-                Jun 2025 – Nov 2025: Contributed to C3G, analyzing DINOv2-based
-                attention maps to study how compact Gaussian queries aggregate
-                multi-view information.
+                Contributed to <a href="https://arxiv.org/abs/2512.04021" target="_blank" rel="noopener">C3G</a>, showing via attention analysis that
+                Gaussian queries align to consistent 3D regions across views
+                without geometric supervision.
               </li>
             </ul>
           </article>
